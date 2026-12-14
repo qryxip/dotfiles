@@ -1,5 +1,5 @@
 [core]
-	pager = DELTA_FEATURES=$([ "$COLUMNS" -gt 200 ] && echo +side-by-side || echo +line-numbers) delta --keep-plus-minus-markers
+	pager = delta --keep-plus-minus-markers
 [interactive]
 	diffFilter = delta --color-only
 [user]
@@ -15,6 +15,7 @@
 [delta]
 	features = line-numbers decorations
 	syntax-theme = Monokai Extended
+	side-by-side = 201
 [mkrepo]
 	service = github.com
 	username = qryxip
