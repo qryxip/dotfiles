@@ -114,6 +114,26 @@ vim.api.nvim_create_autocmd({ 'FileType' }, {
   end,
 })
 
+vim.api.nvim_create_augroup('on_veryl', { clear = true })
+vim.api.nvim_create_autocmd({ 'BufRead', 'BufNewFile' }, {
+  pattern = '*.veryl',
+  group = 'on_veryl',
+  callback = function()
+    vim.bo.tabstop = 4
+    vim.bo.shiftwidth = 4
+  end,
+})
+
+vim.api.nvim_create_augroup('on_just', { clear = true })
+vim.api.nvim_create_autocmd({ 'BufRead', 'BufNewFile' }, {
+  pattern = 'justfile',
+  group = 'on_just',
+  callback = function()
+    vim.bo.tabstop = 4
+    vim.bo.shiftwidth = 4
+  end,
+})
+
 vim.api.nvim_create_augroup('on_gitcommit', { clear = true })
 vim.api.nvim_create_autocmd('FileType', {
   pattern = 'gitcommit',
