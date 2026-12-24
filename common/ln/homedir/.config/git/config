@@ -5,7 +5,7 @@
 [user]
 	name = Ryo Yamashita
 	email = qryxip@gmail.com
-	singingkey = 72415AFBE13F8207
+	signingkey = 72415AFBE13F8207
 [commit]
 	gpgsign = true
 [merge]
@@ -21,9 +21,9 @@
 	username = qryxip
 [credential "https://github.com"]
 	helper = 
-	helper = !/usr/bin/gh auth git-credential
+	helper = !gh auth git-credential
 [credential "https://gist.github.com"]
 	helper = 
-	helper = !/usr/bin/gh auth git-credential
+	helper = !gh auth git-credential
 [color]
 	ui = auto
