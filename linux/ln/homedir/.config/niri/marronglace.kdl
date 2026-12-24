@@ -1,0 +1,21 @@
+input {
+    keyboard {
+        xkb {}
+        repeat-delay 200
+        repeat-rate 50
+    }
+
+    mouse {}
+    warp-mouse-to-focus
+    focus-follows-mouse
+}
+
+output "DP-1" {
+    scale 1.25
+    mode "3840x2160@239.990997"
+}
+
+output "HDMI-A-1" {
+    scale 1.25
+    off
+}

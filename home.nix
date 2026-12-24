@@ -7,6 +7,8 @@
 
 let
   dotfiles = ./common/ln/homedir/.config;
+  isLinux = pkgs.stdenv.hostPlatform.isLinux;
+  niriDir = ./linux/ln/homedir/.config/niri;
   nvimDir = "${config.xdg.configHome}/nvim";
 in
 {
@@ -19,6 +21,28 @@ in
     pkgs.gh
     pkgs.gnupg
   ];
+
+  xdg.configFile."niri/config.kdl" = lib.mkIf isLinux {
+    source = niriDir + "/config.kdl";
+  };
+
+  # Select the host at activation so the same flake works on every machine.
+  home.activation.selectNiriHost = lib.mkIf isLinux (
+    lib.hm.dag.entryAfter [ "linkGeneration" ] ''
+      niriLink=${lib.escapeShellArg "${config.xdg.configHome}/niri/host.kdl"}
+      case "$(uname -n)" in
+        marronglace) niriSource=${niriDir + "/marronglace.kdl"} ;;
+        millefeuille) niriSource=${niriDir + "/millefeuille.kdl"} ;;
+        *) niriSource=${pkgs.writeText "niri-empty.kdl" ""} ;;
+      esac
+
+      if [[ -e "$niriLink" && ! -L "$niriLink" ]]; then
+        errorEcho "Refusing to overwrite $niriLink."
+        exit 1
+      fi
+      run ln -sfnT "$niriSource" "$niriLink"
+    ''
+  );
 
   programs.neovim = {
     enable = true;
